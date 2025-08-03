@@ -15,17 +15,17 @@ const ProjectSection = () => {
     const projectImages = [
         {
             id: 1,
-            title: "Netflix-Clone using React JS ",
+            title: "Netflix-Clone",
             imageSrc: "images/project1.png"
         },
         {
             id: 2,
-            title: "Beats4U-Ecommerce website",
+            title: "Beats4U",
             imageSrc: "/images/project2.png"
         },
         {
             id: 3,
-            title: "Olx-Clone using React JS",
+            title: "Olx-Clone",
             imageSrc: "/images/project3.png"
         }
     ]
