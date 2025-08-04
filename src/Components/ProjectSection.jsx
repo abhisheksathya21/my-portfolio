@@ -2,197 +2,153 @@ import { useRef, useEffect } from "react"
 import { gsap } from "gsap/gsap-core";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SlShareAlt } from "react-icons/sl";
-//hey abhishek
-const ProjectSection = () => {
 
+const ProjectSection = () => {
     const sectionRef = useRef(null)
     const titleRef = useRef(null)
     const titleLineRef = useRef(null);
-    const triggerRef = useRef(null);
-    const horizontalRef = useRef(null);
+    const projectsGridRef = useRef(null);
+    const projectRefs = useRef([]);
     
     // Projects data
     const projectImages = [
-        {
-            id: 1,
-            title: "Netflix-Clone",
-            imageSrc: "images/project1.png"
-        },
-        {
-            id: 2,
-            title: "Beats4U",
-            imageSrc: "/images/project2.png"
-        },
-        {
-            id: 3,
-            title: "Olx-Clone",
-            imageSrc: "/images/project3.png"
+    {
+        id: 1,
+        title: "Netflix-Clone",
+        imageSrc: "images/project1.png",
+        description: "A Netflix clone with user authentication",
+        stack: "ReactJS, JavaScript"
+    },
+    {
+        id: 2,
+        title: "Beats4U",
+        imageSrc: "/images/project2.png",
+        description: "E-commerce platform with user side and admin side",
+        stack: "MongoDB, JavaScript, Express, EJS"
+    },
+    {
+        id: 3,
+        title: "Olx-Clone",
+        imageSrc: "/images/project3.png",
+        description: "E-commerce marketplace for buying and selling products locally",
+        stack: "ReactJS, JavaScript"
+    }
+];
+
+    // Function to add project refs
+    const addToProjectRefs = (el) => {
+        if (el && !projectRefs.current.includes(el)) {
+            projectRefs.current.push(el);
         }
-    ]
+    };
 
     useEffect(() => {
         gsap.registerPlugin(ScrollTrigger)
 
         // Clean up function
         const cleanup = () => {
-            ScrollTrigger.getAll().forEach(trigger => trigger.kill());
+            ScrollTrigger.getAll().forEach(trigger => {
+                if (trigger.vars.trigger === sectionRef.current) {
+                    trigger.kill();
+                }
+            });
         }
 
-        // Title reveal animation
+        // Title animation - matching About section style
         if (titleRef.current) {
             gsap.fromTo(
                 titleRef.current,
+                { y: 100, opacity: 0 },
                 {
-                    y: 100,
-                    opacity: 0,
-                }, {
-                y: 0,
-                opacity: 1,
-                duration: 1.2,
-                ease: "power3.out",
-                scrollTrigger: {
-                    trigger: sectionRef.current,
-                    start: "top 80%",
-                    toggleActions: "play none none reverse",
+                    y: 0,
+                    opacity: 1,
+                    duration: 1.5,
+                    scrollTrigger: {
+                        trigger: sectionRef.current,
+                        start: "top 40%",
+                        toggleActions: "play none none reverse",
+                    },
                 }
-            })
+            )
         }
 
-        // Title line animation
+        // Title line animation - matching About section style with blur
         if (titleLineRef.current) {
             gsap.fromTo(
                 titleLineRef.current,
+                { 
+                    width: "0%", 
+                    opacity: 0,
+                    filter: "blur(5px)"
+                },
                 {
-                    width: "0%",
-                    opacity: 0,
-                }, {
-                width: "100%",
-                opacity: 1,
-                duration: 1.5,
-                ease: "power3.inOut",
-                delay: 0.3,
-                scrollTrigger: {
-                    trigger: sectionRef.current,
-                    start: "top 80%",
-                    toggleActions: "play none none reverse",
-                }
-            })
-        }
-
-        // Section entrance effect 
-        if (triggerRef.current) {
-            gsap.fromTo(
-                triggerRef.current, {
-                    y: 100,
-                    rotationX: 20,
-                    opacity: 0,
-                }, {
-                    y: 0,
-                    rotationX: 0,
+                    width: "100%",
                     opacity: 1,
-                    duration: 1,
-                    ease: "power2.out",
-                    delay: 0.5,
+                    filter: "blur(0px)",
+                    duration: 1.5,
+                    delay: 0.2,
                     scrollTrigger: {
                         trigger: sectionRef.current,
-                        start: "top 70%",
+                        start: "top 40%",
+                        toggleActions: "play none none reverse",
+                    }
+                }
+            )
+        }
+
+        // Projects grid entrance animation
+        if (projectsGridRef.current) {
+            gsap.fromTo(
+                projectsGridRef.current,
+                { 
+                    y: 100, 
+                    opacity: 0, 
+                    filter: "blur(10px)" 
+                },
+                {
+                    y: 0,
+                    opacity: 1,
+                    filter: "blur(0px)",
+                    duration: 1.5,
+                    delay: 0.4,
+                    scrollTrigger: {
+                        trigger: sectionRef.current,
+                        start: "top 40%",
                         toggleActions: "play none none reverse"
                     }
                 }
             )
         }
 
-        // Parallax effect for the entire section
-        if (sectionRef.current) {
-            gsap.fromTo(
-                sectionRef.current,
-                {
-                    backgroundPosition: "50% 0%"
-                }, {
-                    backgroundPosition: "50% 100%",
-                    ease: "none",
-                    scrollTrigger: {
-                        trigger: sectionRef.current,
-                        start: "top bottom",
-                        end: "bottom top",
-                        scrub: true,
-                    }
-                }
-            )
-        }
-
-        // Horizontal scrolling
-        if (triggerRef.current && horizontalRef.current) {
-            const horizontalScroll = gsap.to(".panel", {
-                xPercent: -100 * (projectImages.length - 1),
-                ease: "none",
-                scrollTrigger: {
-                    trigger: triggerRef.current,
-                    start: "top top",
-                    end: () => `+=${window.innerWidth * (projectImages.length * 0.6)}`,
-                    pin: true,
-                    scrub: 0.8,
-                    snap: {
-                        snapTo: 1 / (projectImages.length - 1),
-                        duration: { min: 0.15, max: 0.25 },
-                        delay: 0.05
+        // Individual project cards stagger animation
+        projectRefs.current.forEach((project, index) => {
+            if (project) {
+                gsap.fromTo(
+                    project,
+                    { 
+                        y: 80, 
+                        opacity: 0,
+                        scale: 0.8,
+                        rotateY: -15
                     },
-                    invalidateOnRefresh: true,
-                    anticipatePin: 1,
-                }
-            })
-
-            // Image animations ffor each panel
-            const panels = gsap.utils.toArray(".panel")
-            panels.forEach((panel, i) => {
-                const image = panel.querySelector(".project-image")
-                const imageTitle = panel.querySelector(".project-title")
-
-                if (image) {
-                    // Create timeline for each panel
-                    const tl = gsap.timeline({
+                    {
+                        y: 0,
+                        opacity: 1,
+                        scale: 1,
+                        rotateY: 0,
+                        duration: 1.2,
+                        delay: 0.6 + (index * 0.2),
+                        ease: "power3.out",
                         scrollTrigger: {
-                            trigger: panel,
-                            containerAnimation: horizontalScroll,
-                            start: "left right",
-                            end: "right left",
-                            scrub: true
+                            trigger: sectionRef.current,
+                            start: "top 40%",
+                            toggleActions: "play none none reverse"
                         }
-                    })
-
-                    // Enhanced 3d image animation with slope effect
-                    tl.fromTo(image, 
-                        { 
-                            scale: 0.7, 
-                            rotateX: 45, 
-                            rotateY: -25, 
-                            rotateZ: 10,
-                            opacity: 0.6
-                        }, 
-                        { 
-                            scale: 1, 
-                            rotateX: 15, 
-                            rotateY: -10, 
-                            rotateZ: 2,
-                            opacity: 1,
-                            duration: 0.6,
-                            ease: "power2.out"
-                        }
-                    )
-
-                    // Title animation if it exists 
-                    if (imageTitle) {
-                        tl.fromTo(imageTitle, 
-                            { y: 20, opacity: 0 }, 
-                            { y: 0, opacity: 1, duration: 0.2 }, 
-                            0.1
-                        )
                     }
-                }
-            })
-        }
+                )
+            }
+        });
 
-        // Cleanup on component unmount
         return cleanup;
 
     }, [projectImages.length])
@@ -201,48 +157,79 @@ const ProjectSection = () => {
         <section
             ref={sectionRef}
             id="projects"
-            className="relative py-20 bg-[#f6f6f6] overflow-hidden">
+            className="min-h-screen relative overflow-hidden bg-gradient-to-b from-[#0a0118] via-[#1a0b3d] to-[#000817] py-20">
 
             {/* Section title */}
             <div className="container mx-auto px-4 mb-16 relative z-10">
-                <h2 ref={titleRef} className="text-4xl md:text-5xl lg:text-6xl font-bold text-center text-black mb-4 opacity-0">
+                <h2 
+                    ref={titleRef} 
+                    className="text-4xl md:text-5xl lg:text-6xl font-bold text-center text-white drop-shadow-2xl mb-4 opacity-0"
+                >
                     Featured Projects
                 </h2>
-                <div ref={titleLineRef} className="w-0 h-1 bg-gradient-to-r from-purple-500 to-pink-500 mx-auto opacity-0"></div>
+                <div 
+                    ref={titleLineRef} 
+                    className="w-0 h-1 bg-gradient-to-r from-purple-400 to-pink-400 mx-auto opacity-0"
+                ></div>
             </div>
 
-            {/* Horizontal scroll section - FIXED */}
-            <div ref={triggerRef} className="overflow-hidden">
-                <div ref={horizontalRef} className="horizontal-section flex">
-                    {projectImages.map((project) => (
-                        <div key={project.id}
-                            className="panel w-screen flex-shrink-0 relative flex items-center justify-center">
-
-                            <div className="relative w-full h-full flex flex-col items-center justify-center p-4 sm:p-6 md:p-8 max-w-4xl mx-auto">
-                                <div className="project-container transform-gpu perspective-1000 group cursor-pointer">
+            {/* Projects Grid */}
+            <div ref={projectsGridRef} className="container mx-auto px-4 opacity-0">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12 max-w-7xl mx-auto">
+                    {projectImages.map((project, index) => (
+                        <div 
+                            key={project.id}
+                            ref={addToProjectRefs}
+                            className="project-card group cursor-pointer transform-gpu perspective-1000"
+                        >
+                            <div className="relative bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 transition-all duration-500 hover:bg-white/10 hover:border-purple-400/30 hover:shadow-2xl hover:shadow-purple-500/20">
+                                
+                                {/* Project Image */}
+                                <div className="relative overflow-hidden rounded-xl mb-6 group-hover:scale-105 transition-transform duration-700 ease-out">
                                     <img
-                                        className="project-image w-full h-auto rounded-2xl object-cover max-h-[60vh] transform-gpu transition-transform duration-500 ease-out group-hover:scale-105"
+                                        className="w-full h-48 sm:h-56 lg:h-64 object-cover transition-all duration-700 group-hover:scale-110"
                                         src={project.imageSrc}
-                                        alt={`${project.title} project`} 
+                                        alt={`${project.title} project`}
                                         style={{
-                                            transformStyle: 'preserve-3d',
-                                            transform: 'rotateX(15deg) rotateY(-10deg) rotateZ(2deg)',
-                                            filter: 'drop-shadow(20px 20px 40px rgba(0,0,0,0.3))',
+                                            filter: 'contrast(1.1) brightness(0.9)',
                                         }}
                                         onMouseEnter={(e) => {
-                                            e.target.style.transform = 'rotateX(8deg) rotateY(-5deg) rotateZ(1deg) scale(1.02)';
-                                            e.target.style.filter = 'drop-shadow(25px 25px 50px rgba(0,0,0,0.4))';
+                                            e.target.style.filter = 'contrast(1.2) brightness(1.1) saturate(1.2)';
                                         }}
                                         onMouseLeave={(e) => {
-                                            e.target.style.transform = 'rotateX(15deg) rotateY(-10deg) rotateZ(2deg)';
-                                            e.target.style.filter = 'drop-shadow(20px 20px 40px rgba(0,0,0,0.3))';
+                                            e.target.style.filter = 'contrast(1.1) brightness(0.9)';
                                         }}
                                     />
+                                    
+                                    {/* Overlay gradient */}
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                                    
+                                    {/* Hover glow effect */}
+                                    <div className="absolute inset-0 border-2 border-transparent group-hover:border-purple-400/50 rounded-xl transition-all duration-500"></div>
                                 </div>
 
-                                <h2 className="project-title flex items-center gap-3 text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold text-black mt-4 md:mt-6 z-50 text-nowrap hover:text-gray-400 transition-colors duration-300 cursor-pointer">
-                                    {project.title}<SlShareAlt />
-                                </h2>
+                                {/* Project Content */}
+                                <div className="space-y-4">
+                                    <h3 className="flex items-center gap-3 text-xl md:text-2xl font-bold text-white group-hover:text-purple-300 transition-colors duration-500">
+                                        {project.title}
+                                        <SlShareAlt className="text-lg opacity-70 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300" />
+                                    </h3>
+                                    
+                                    <p className="text-gray-300 text-sm md:text-base leading-relaxed group-hover:text-white transition-colors duration-500">
+                                        {project.description}
+                                    </p>
+                                    
+                                    {/* Tech stack indicators (optional) */}
+                                    <div className="flex gap-2 mt-4">
+                                        <span className="px-3 py-1 text-xs bg-purple-500/20 text-purple-300 rounded-full border border-purple-500/30">
+                                            {project.stack}
+                                        </span>
+                                       
+                                    </div>
+                                </div>
+
+                                {/* Animated background glow */}
+                                <div className="absolute inset-0 bg-gradient-to-br from-purple-500/5 via-transparent to-pink-500/5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 -z-10"></div>
                             </div>
                         </div>
                     ))}
@@ -251,7 +238,5 @@ const ProjectSection = () => {
         </section>
     )
 }
-//da ni endha cheyane
-
 
 export default ProjectSection

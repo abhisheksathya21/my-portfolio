@@ -79,7 +79,7 @@ const About = () => {
     <section
     id="about" //id
       ref={sectionRef}
-      className="min-h-screen relative overflow-hidden bg-gradient-to-b from-[#2c0735] to-[#1a0933]"
+      className="min-h-screen relative overflow-hidden bg-gradient-to-b from-[#0a0118] via-[#1a0b3d] to-[#000817]"
     >
       <div className="absolute inset-0 overflow-hidden">
         {[...Array(10)].map((_, i) => (
@@ -103,7 +103,7 @@ const About = () => {
         <div className="text-center mb-8 md:mb-16">
           <h1
             ref={titleRef}
-            className="text-4xl md:text-6xl font-bold text-white"
+            className="text-4xl md:text-6xl font-bold text-white drop-shadow-2xl"
           >
             About Me
           </h1>
@@ -114,8 +114,8 @@ const About = () => {
           className="flex flex-col lg:flex-row justify-between items-center w-full max-w-7xl gap-8 lg:gap-16 opacity-0"
         >
           <div className="flex-1 max-w-2xl">
-            <h3 className="text-lg md:text-2xl font-bold text-[#d5b2ff] tracking-wider leading-relaxed">
-             Hi, I’m Abhishek. I’m a MERN stack developer who enjoys building clean and user-friendly web applications. I believe in learning by doing and always try to improve my skills through real projects. I focus on writing simple, efficient code and creating smooth user experiences. Right now, I’m learning more about full-stack development and working on projects that help me grow as a developer.
+            <h3 className="text-lg md:text-2xl font-bold text-[#a1a8b0] tracking-wider leading-relaxed drop-shadow-lg">
+             Hi, I'm Abhishek. I'm a MERN stack developer who enjoys building clean and user-friendly web applications. I believe in learning by doing and always try to improve my skills through real projects. I focus on writing simple, efficient code and creating smooth user experiences. Right now, I'm learning more about full-stack development and working on projects that help me grow as a developer.
             </h3>
           </div>
 
@@ -131,5 +131,4 @@ const About = () => {
     </section>
   );
 };
-
 export default About;

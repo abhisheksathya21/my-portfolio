@@ -128,7 +128,7 @@ const Skills = () => {
   }
 
    return (
-    <section id="skills" className="min-h-screen bg-gradient-to-br from-[#1a0933] via-[#1c0a3c] to-[#2c0735] text-white py-20 px-4 relative overflow-hidden">
+    <section id="skills" className="min-h-screen bg-gradient-to-br from-[#0a0118] via-[#1a0b3d] to-[#000817] text-white py-20 px-4 relative overflow-hidden">
       {/* Header Section */}
       <motion.div
         initial={{ opacity: 0, y: -30 }}
@@ -136,13 +136,13 @@ const Skills = () => {
         transition={{ duration: 0.8 }}
         className="text-center mb-16"
       >
-        <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+        <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 drop-shadow-2xl">
           Skills &{" "}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#a179c9] to-[#c9a4f2]">
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-[#f8fafc] to-[#e2e8f0]">
             Technologies
           </span>
         </h2>
-        <p className="text-[#d2c6e4] text-lg max-w-2xl mx-auto">
+        <p className="text-[#a1a8b0] text-lg max-w-2xl mx-auto drop-shadow-lg">
           My expertise as a MERN Stack Developer with proficiency levels in various technologies
         </p>
       </motion.div>
@@ -160,34 +160,34 @@ const Skills = () => {
             <motion.div
               key={index}
               variants={itemVariants}
-              className="bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:border-[#c4b2e8]/20 transition-all duration-300 hover:transform hover:scale-105"
+              className="bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:border-white/20 transition-all duration-300 hover:transform hover:scale-105 shadow-xl hover:shadow-2xl"
               whileHover={{ scale: 1.05 }}
             >
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-3">
                   {skill.icon}
-                  <h3 className="text-xl font-semibold text-[#e6dbf4]">{skill.name}</h3>
+                  <h3 className="text-xl font-semibold text-white drop-shadow-lg">{skill.name}</h3>
                 </div>
-                <span className="text-2xl font-bold text-[#bda9d8]">
+                <span className="text-2xl font-bold text-[#a1a8b0] drop-shadow-lg">
                   {skill.percentage}%
                 </span>
               </div>
 
               <div className="mb-3">
-                <span className="text-sm text-[#b09dc9]">Proficiency</span>
+                <span className="text-sm text-[#94a3b8]">Proficiency</span>
               </div>
 
               <div className="relative">
-                <div className="w-full bg-[#2f2045] rounded-full h-3 overflow-hidden">
+                <div className="w-full bg-[#1e293b] rounded-full h-3 overflow-hidden shadow-inner">
                   <motion.div
                     custom={skill.percentage}
                     variants={progressVariants}
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true }}
-                    className={`h-full bg-gradient-to-r ${skill.color} rounded-full relative overflow-hidden`}
+                    className={`h-full bg-gradient-to-r ${skill.color} rounded-full relative overflow-hidden shadow-lg`}
                   >
-                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-12 animate-pulse"></div>
+                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent skew-x-12 animate-pulse"></div>
                   </motion.div>
                 </div>
               </div>
@@ -203,9 +203,9 @@ const Skills = () => {
         transition={{ duration: 0.8 }}
         className="max-w-7xl mx-auto"
       >
-        <h3 className="text-3xl md:text-4xl font-bold text-center mb-12">
+        <h3 className="text-3xl md:text-4xl font-bold text-center mb-12 drop-shadow-2xl">
           Development{" "}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#aa82c5] to-[#c9a4f2]">
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-[#f8fafc] to-[#e2e8f0]">
             Categories
           </span>
         </h3>
@@ -217,25 +217,25 @@ const Skills = () => {
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:border-[#c9a4f2]/20 transition-all duration-300 group hover:transform hover:scale-105"
+              className="bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:border-white/20 transition-all duration-300 group hover:transform hover:scale-105 shadow-xl hover:shadow-2xl"
               whileHover={{ scale: 1.05 }}
             >
-              <div className="flex justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+              <div className="flex justify-center mb-4 group-hover:scale-110 transition-transform duration-300 drop-shadow-lg">
                 {category.icon}
               </div>
-              <h4 className="text-xl font-bold text-center mb-4 group-hover:text-[#c9a4f2] transition-colors duration-300">
+              <h4 className="text-xl font-bold text-center mb-4 group-hover:text-white transition-colors duration-300 drop-shadow-lg">
                 {category.title}
               </h4>
-              <p className="text-[#cab8e2] text-sm text-center mb-6 leading-relaxed">
+              <p className="text-[#94a3b8] text-sm text-center mb-6 leading-relaxed">
                 {category.description}
               </p>
               <ul className="space-y-2">
                 {category.features.map((feature, featureIndex) => (
                   <li
                     key={featureIndex}
-                    className="flex items-center text-sm text-[#d7c9ee]"
+                    className="flex items-center text-sm text-[#a1a8b0]"
                   >
-                    <div className="w-2 h-2 bg-gradient-to-r from-[#a179c9] to-[#c9a4f2] rounded-full mr-3 flex-shrink-0"></div>
+                    <div className="w-2 h-2 bg-gradient-to-r from-white to-[#e2e8f0] rounded-full mr-3 flex-shrink-0 shadow-lg"></div>
                     {feature}
                   </li>
                 ))}
@@ -247,9 +247,9 @@ const Skills = () => {
 
       {/* Background Blobs */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 left-10 w-72 h-72 bg-[#a179c9]/10 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-1/4 right-10 w-96 h-96 bg-[#c9a4f2]/10 rounded-full blur-3xl animate-pulse delay-1000"></div>
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#d2c6e4]/5 rounded-full blur-3xl animate-pulse delay-500"></div>
+        <div className="absolute top-1/4 left-10 w-72 h-72 bg-white/5 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute bottom-1/4 right-10 w-96 h-96 bg-white/5 rounded-full blur-3xl animate-pulse delay-1000"></div>
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-white/3 rounded-full blur-3xl animate-pulse delay-500"></div>
       </div>
     </section>
   );

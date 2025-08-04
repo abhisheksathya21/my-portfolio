@@ -7,7 +7,6 @@ import CustomCursor from './Components/CustomCursor';
 import About from './Components/About';
 import ProjectSection from './Components/ProjectSection';
 import Footer from './Components/Footer';
-import ProgressBar from './Components/ProgressBar';
 import Education from './Components/Education';
 import SkillSection from './Components/SkillSection';
 const App = () => {
@@ -33,7 +32,7 @@ const App = () => {
     <SkillSection/>
     <ProjectSection/>
     <Education/> 
-    <ProgressBar/>
+    
     <Footer/>
    
     </>

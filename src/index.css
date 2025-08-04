@@ -17,6 +17,12 @@ body {
   position: relative;
   background-color: black;
   color: white;
+  scrollbar-width: none; /* Firefox - hide scrollbar */
+}
+
+/* Hide scrollbar for WebKit browsers (Chrome, Safari, Edge) */
+body::-webkit-scrollbar {
+  display: none;
 }
 
 /* Hide default cursor on interactive elements */
@@ -36,7 +42,6 @@ section {
   overflow: hidden;
 }
 
-
 .panel {
   width: 100%;
   height: 100vh;
@@ -45,7 +50,6 @@ section {
 .pin-spacer {
   height: 200vh;
 }
-
 
 /* Show default cursor on mobile */
 @media (max-width: 768px) {
@@ -83,13 +87,20 @@ section {
   }
 }
 
-
-
 @layer base {
   * {
-    @apply border-border ;
+    @apply border-border;
   }
   body {
-    @apply bg-background text-foreground ;
+    @apply bg-background text-foreground;
   }
+}
+/* GLOBAL: Hide scrollbar on all elements */
+*::-webkit-scrollbar {
+  display: none;
+}
+
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
